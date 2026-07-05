@@ -11,7 +11,8 @@
 ## Ekran görüntüleri / Screenshots
 
 <!-- SS 1: Popup açık, video seçilmiş, altyazılar üstünde -->
-![PolySub — çoklu altyazıyla video](docs/screenshots/1.png)
+![PolySub — çoklu altyazıyla video]<img width="643" height="546" alt="image" src="https://github.com/user-attachments/assets/16d46679-4443-4165-9a6e-515f0e40c98e" />
+
 
 <!-- SS 2: Görünüm paneli — font, renk, konum ayarları görünüyor -->
 ![PolySub — stil ve konum özelleştirme](docs/screenshots/2.png)
