@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>PolySub</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="theme-dark">
+  <header class="app-header">
+    <div class="brand">
+      <img src="../icons/icon48.png" alt="" class="brand-mark" width="30" height="30">
+      <div class="brand-text">
+        <h1>PolySub</h1>
+        <p class="tagline" data-i18n="tagline">Bir videoya sınırsız altyazı bindir</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="btnSettings" aria-label="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+      </svg>
+    </button>
+  </header>
+
+  <main>
+    <section id="viewMain">
+      <div class="section-title" data-i18n="detected">Bu sayfada bulunan videolar</div>
+      <div id="videosList" class="videos-list">
+        <div class="empty" data-i18n="noVideos">Bu sekmede video bulunamadı.</div>
+      </div>
+
+      <div id="tracksBlock" class="hidden">
+        <div class="section-title with-toggle">
+          <span data-i18n="tracks">Altyazılar</span>
+          <label class="toggle">
+            <input type="checkbox" id="editModeToggle">
+            <span class="slider"></span>
+            <span data-i18n="editMode">Ekran üzerinde düzenle</span>
+          </label>
+        </div>
+        <div class="hint" data-i18n="editModeHint">Açıkken altyazıyı videonun üzerinde sürükleyip boyutlandırabilirsin.</div>
+
+        <div id="tracksList" class="tracks-list"></div>
+
+        <label class="add-btn">
+          <input type="file" id="fileInput" accept=".srt,.vtt,text/plain,text/vtt" multiple hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          <span data-i18n="addTrack">Altyazı dosyası ekle</span>
+        </label>
+        <div id="messages" class="messages"></div>
+      </div>
+    </section>
+
+    <section id="viewSettings" class="hidden">
+      <div class="settings-row">
+        <label data-i18n="language">Dil</label>
+        <select id="langSel">
+          <option value="tr">Türkçe</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <label data-i18n="theme">Tema</label>
+        <select id="themeSel">
+          <option value="dark" data-i18n="dark">Koyu</option>
+          <option value="light" data-i18n="light">Açık</option>
+        </select>
+      </div>
+      <button class="secondary" id="btnBack" data-i18n="back">Geri</button>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span data-i18n="credit">v0.1 · Tevfik tarafından</span>
+  </footer>
+
+  <template id="tplTrackRow">
+    <div class="track-row">
+      <div class="track-head">
+        <input type="text" class="track-label" data-i18n-placeholder="trackLabel" placeholder="Etiket">
+        <div class="track-actions">
+          <button class="chip toggle-enabled">Kapat</button>
+          <button class="chip toggle-style">Görünüm</button>
+          <button class="chip danger remove" data-i18n-aria="removeTrack" aria-label="Kaldır">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="track-meta"></div>
+      <div class="track-style hidden">
+        <div class="grid2">
+          <label><span data-i18n="font">Yazı tipi</span>
+            <select class="fontFamily">
+              <option value='"Inter", "Segoe UI", system-ui, sans-serif'>Sans</option>
+              <option value='"Georgia", "Times New Roman", serif'>Serif</option>
+              <option value='"JetBrains Mono", "Consolas", monospace'>Mono</option>
+              <option value='"Arial", sans-serif'>Arial</option>
+              <option value='"Verdana", sans-serif'>Verdana</option>
+              <option value='"Tahoma", sans-serif'>Tahoma</option>
+              <option value='"Impact", sans-serif'>Impact</option>
+            </select>
+          </label>
+          <label><span data-i18n="size">Boyut</span>
+            <input type="number" class="fontSize" min="10" max="120" step="1">
+          </label>
+          <label><span data-i18n="color">Renk</span>
+            <input type="color" class="color">
+          </label>
+          <label><span data-i18n="bgOpacity">Arka plan opak.</span>
+            <input type="range" class="bgAlpha" min="0" max="100" step="5">
+          </label>
+          <label><span data-i18n="align">Hizala</span>
+            <select class="align">
+              <option value="left" data-i18n="alignLeft">Sol</option>
+              <option value="center" data-i18n="alignCenter">Orta</option>
+              <option value="right" data-i18n="alignRight">Sağ</option>
+            </select>
+          </label>
+          <label><span data-i18n="weight">Ağırlık</span>
+            <select class="fontWeight">
+              <option value="400" data-i18n="weightNormal">Normal</option>
+              <option value="600" data-i18n="weightSemi">Yarı kalın</option>
+              <option value="700" data-i18n="weightBold">Kalın</option>
+              <option value="800" data-i18n="weightExtra">Çok kalın</option>
+            </select>
+          </label>
+          <label><span data-i18n="x">X (%)</span>
+            <input type="range" class="posX" min="0" max="100" step="1">
+          </label>
+          <label><span data-i18n="y">Y (%)</span>
+            <input type="range" class="posY" min="0" max="100" step="1">
+          </label>
+          <label><span data-i18n="width">Genişlik (%)</span>
+            <input type="range" class="maxWidth" min="20" max="100" step="1">
+          </label>
+          <label><span data-i18n="outline">Kontur</span>
+            <select class="outline">
+              <option value="none" data-i18n="outlineNone">Yok</option>
+              <option value="soft" data-i18n="outlineSoft">Yumuşak</option>
+              <option value="strong" data-i18n="outlineStrong">Güçlü</option>
+              <option value="glow" data-i18n="outlineGlow">Işıltı</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid2">
+          <label><span data-i18n="offset">Senkron (ms)</span>
+            <input type="number" class="offset" step="100">
+          </label>
+          <button class="secondary snapNow" data-i18n="snapNow">Şimdiye eşitle</button>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="../lib/browser-polyfill.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

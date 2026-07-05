@@ -1,0 +1,91 @@
+/*
+ * Multi-Subtitle Overlay — content styles
+ * Tüm class'lar mso- ile başlar. Yüksek z-index + all: initial (mümkün olduğunca)
+ * ile site CSS'inin ezmesini önleriz.
+ */
+
+.mso-overlay {
+  position: fixed;
+  z-index: 2147483000;
+  pointer-events: none; /* videoyu bloklamıyoruz */
+  overflow: visible;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+}
+
+.mso-overlay.mso-fullscreen {
+  position: absolute !important;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mso-track {
+  position: absolute;
+  will-change: transform, left, top;
+  pointer-events: none;
+  max-width: 90%;
+  display: flex;
+  justify-content: center;
+  transition: box-shadow 120ms ease;
+}
+
+.mso-track-inner {
+  display: inline-block;
+  border-radius: 6px;
+  line-height: 1.35;
+  word-break: break-word;
+  white-space: pre-wrap;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Etkileşim modunda track sürüklenebilir olsun */
+.mso-overlay.mso-interactive .mso-track {
+  pointer-events: auto;
+  cursor: grab;
+  outline: 2px dashed rgba(139, 92, 246, 0.85);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.mso-overlay.mso-interactive .mso-track:active {
+  cursor: grabbing;
+}
+
+/* Resize handle — sadece etkileşim modunda görünür ve tıklanabilir */
+.mso-resize {
+  position: absolute;
+  right: -8px;
+  bottom: -8px;
+  width: 14px;
+  height: 14px;
+  background: linear-gradient(135deg, #8b5cf6, #6366f1);
+  border-radius: 50%;
+  cursor: nwse-resize;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.mso-overlay.mso-interactive .mso-resize {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+/* Video vurgu (flash) */
+.mso-flash {
+  z-index: 2147483001;
+  pointer-events: none;
+  outline: 4px solid #8b5cf6;
+  outline-offset: -4px;
+  background: rgba(139, 92, 246, 0.12);
+  transition: opacity 800ms ease, transform 800ms ease;
+  opacity: 1;
+  border-radius: 4px;
+}
+.mso-flash-out {
+  opacity: 0;
+  transform: scale(1.04);
+}
