@@ -11,14 +11,17 @@
 ## Ekran görüntüleri / Screenshots
 
 <!-- SS 1: Popup açık, video seçilmiş, altyazılar üstünde -->
-![PolySub — çoklu altyazıyla video]<img width="643" height="546" alt="image" src="https://github.com/user-attachments/assets/16d46679-4443-4165-9a6e-515f0e40c98e" />
+<img width="643" height="546" alt="image" src="https://github.com/user-attachments/assets/16d46679-4443-4165-9a6e-515f0e40c98e" />
 
 
 <!-- SS 2: Görünüm paneli — font, renk, konum ayarları görünüyor -->
-![PolySub — stil ve konum özelleştirme](docs/screenshots/2.png)
+<img width="486" height="529" alt="2" src="https://github.com/user-attachments/assets/3c3a5330-369f-42b6-9583-befe2b371cdf" />
+
+
 
 <!-- SS 3: Ekran üzerinde düzenleme modu ya da farklı bir kullanım örneği -->
-![PolySub — ekran üzerinde düzenleme](docs/screenshots/3.png)
+<img width="807" height="562" alt="3" src="https://github.com/user-attachments/assets/bcb5eeca-2ba1-4c2e-bcf4-f9522c1824c2" />
+
 
 ---
 
